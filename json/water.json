@@ -1,16 +1,17 @@
 {
-  "$schema": "http://json-schema.org/draft-04/schema#",
-  "id":
-    "https://raw.githubusercontent.com/beerjson/beerjson/master/json/water.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://raw.githubusercontent.com/beerjson/beerjson/master/json/water.json",
   "type": "object",
   "additionalProperties": false,
   "definitions": {
     "WaterBase": {
       "type": "object",
-      "description":
-        "WaterBase provides unique properties to identify individual records of regional brewing water",
+      "description": "WaterBase provides unique properties to identify individual records of  brewing water.",
       "properties": {
         "name": {
+          "type": "string"
+        },
+        "producer": {
           "type": "string"
         },
         "calcium": {
@@ -19,22 +20,22 @@
         "bicarbonate": {
           "$ref": "measureable_units.json#/definitions/ConcentrationType"
         },
-		"carbonate": {
+        "carbonate": {
           "$ref": "measureable_units.json#/definitions/ConcentrationType"
         },
-		"potassium": {
+        "potassium": {
           "$ref": "measureable_units.json#/definitions/ConcentrationType"
         },
-		"iron": {
+        "iron": {
           "$ref": "measureable_units.json#/definitions/ConcentrationType"
         },
-		"nitrate": {
+        "nitrate": {
           "$ref": "measureable_units.json#/definitions/ConcentrationType"
         },
-		"nitrite": {
+        "nitrite": {
           "$ref": "measureable_units.json#/definitions/ConcentrationType"
         },
-		"flouride": {
+        "flouride": {
           "$ref": "measureable_units.json#/definitions/ConcentrationType"
         },
         "sulfate": {
@@ -62,10 +63,11 @@
     },
     "WaterType": {
       "type": "object",
-      "description":
-        "WaterType collects the attributes of a regional brewing water to store as record information",
+      "description": "WaterType collects the attributes of a brewing water to store as record information",
       "allOf": [
-        { "$ref": "#/definitions/WaterBase" },
+        {
+          "$ref": "#/definitions/WaterBase"
+        },
         {
           "properties": {
             "pH": {
@@ -80,13 +82,16 @@
     },
     "WaterAdditionType": {
       "type": "object",
-      "description":
-        "WaterAdditionType collects the attributes of each water addition for use in a recipe",
+      "description": "WaterAdditionType collects the attributes of each water addition for use in a recipe",
       "allOf": [
-        { "$ref": "#/definitions/WaterBase" },
         {
-          "amount": {
-            "$ref": "measureable_units.json#/definitions/VolumeType"
+          "$ref": "#/definitions/WaterBase"
+        },
+        {
+          "properties": {
+            "amount": {
+              "$ref": "measureable_units.json#/definitions/VolumeType"
+            }
           }
         }
       ]

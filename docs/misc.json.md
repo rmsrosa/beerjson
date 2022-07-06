@@ -2,46 +2,47 @@ The schema defines the following types:
 
 ## MiscellaneousBase 
 
-MiscellaneousBase provides unique properties to identify individual records of ingredients
+MiscellaneousBase provides unique properties to identify individual records of ingredients that are neither hops, nor provide a contribution to the gravity of wort.
 
-`MiscellaneousBase` type: `object`
+**MiscellaneousBase** is an object with these properties:
 
-### Properties
-
-|   |Type|Description|Required|
-|---|----|-----------|--------|
-| **name** | string|  | :white_check_mark: |
-| **type** |  'spice'  , 'fining'  , 'water agent'  , 'herb'  , 'fruit'  , 'flavor'  , 'wood'  , 'other' |  | :white_check_mark: |
-| **use** |  'boil'  , 'mash'  , 'fermentation'  , 'packaging' |  | :white_check_mark: |
+|Name|Required|Type|Description|
+|--|--|--|--|
+| **name** | ✅ | string|  |
+| **producer** |  | string|  |
+| **product_id** |  | string|  |
+| **type** | ✅ | `"spice"`<br/>`"fining"`<br/>`"water agent"`<br/>`"herb"`<br/>`"flavor"`<br/>`"wood"`<br/>`"other"`|  |
 
 ## MiscellaneousType 
 
-MiscellaneousType collects the attributes of an ingredient to store as record information
+MiscellaneousType collects the attributes of an ingredient to store as record information.
 
-`MiscellaneousType` type: `object`
+**MiscellaneousType** is an object with all properties from [MiscellaneousBase](#miscellaneousbase) and these additional properties:
 
-Parent: [MiscellaneousBase](#miscellaneousbase)
-
-### Properties
-
-|   |Type|Description|Required|
-|---|----|-----------|--------|
-| **use_for** | string|  |  |
-| **notes** | string|  |  |
-| **inventory** | object|  |  |
+|Name|Required|Type|Description|
+|--|--|--|--|
+| **use_for** |  | string| Used to describe the purpose of the miscellaneous ingredient, e.g. whirlfloc is used for clarity. |
+| **notes** |  | string|  |
+| **inventory** |  | [MiscellaneousInventoryType](#miscellaneousinventorytype)|  |
 
 ## MiscellaneousAdditionType 
 
-MiscellaneousAdditionType collects the attributes of each miscellaneous ingredient for use in a recipe
+MiscellaneousAdditionType collects the attributes of each miscellaneous ingredient for use in a recipe.
 
-`MiscellaneousAdditionType` type: `object`
+**MiscellaneousAdditionType** is an object with all properties from [MiscellaneousBase](#miscellaneousbase) and these additional properties:
 
-Parent: [MiscellaneousBase](#miscellaneousbase)
+|Name|Required|Type|Description|
+|--|--|--|--|
+| **timing** |  | [TimingType](timing.json.md#timingtype)| The timing object fully describes the timing of an addition with options for basis on time, gravity, or pH at any process step. |
+| **amount** |  |  [VolumeType](measureable_units.json.md#volumetype) or  [MassType](measureable_units.json.md#masstype) or  [UnitType](measureable_units.json.md#unittype)|  |
 
-### Properties
+## MiscellaneousInventoryType 
 
-|   |Type|Description|Required|
-|---|----|-----------|--------|
-| **time** | [TimeType](measureable_units.json.md#timetype)|  |  |
-| **amount** | undefined|  |  |
+*no description yet*
+
+**MiscellaneousInventoryType** is an object with these properties:
+
+|Name|Required|Type|Description|
+|--|--|--|--|
+| **amount** | ✅ |  [VolumeType](measureable_units.json.md#volumetype) or  [MassType](measureable_units.json.md#masstype) or  [UnitType](measureable_units.json.md#unittype)|  |
 

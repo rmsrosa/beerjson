@@ -4,312 +4,357 @@ The schema defines the following types:
 
 *no description yet*
 
-`VolumeType` type: `undefined`
+**VolumeType** is an object with these properties:
 
-### Properties
-
-|   |Type|Description|Required|
-|---|----|-----------|--------|
-| **unit** | [VolumeUnitType](#volumeunittype)|  | :white_check_mark: |
-| **value** | number|  | :white_check_mark: |
+|Name|Required|Type|Description|
+|--|--|--|--|
+| **unit** | ✅ | [VolumeUnitType](#volumeunittype)|  |
+| **value** | ✅ | number|  |
 
 ## MassType 
 
 *no description yet*
 
-`MassType` type: `undefined`
+**MassType** is an object with these properties:
 
-### Properties
+|Name|Required|Type|Description|
+|--|--|--|--|
+| **unit** | ✅ | [MassUnitType](#massunittype)|  |
+| **value** | ✅ | number|  |
 
-|   |Type|Description|Required|
-|---|----|-----------|--------|
-| **unit** | [MassUnitType](#massunittype)|  | :white_check_mark: |
-| **value** | number|  | :white_check_mark: |
+## DiastaticPowerType 
+
+Diastatic power is a measurement of malted grains enzymatic content. A value of 35 Lintner is needed to self convert, while a value of 100 or more is desirable for base malts.
+
+**DiastaticPowerType** is an object with these properties:
+
+|Name|Required|Type|Description|
+|--|--|--|--|
+| **unit** | ✅ | [DiastaticPowerUnitType](#diastaticpowerunittype)|  |
+| **value** | ✅ | number|  |
 
 ## TemperatureType 
 
 *no description yet*
 
-`TemperatureType` type: `undefined`
+**TemperatureType** is an object with these properties:
 
-### Properties
-
-|   |Type|Description|Required|
-|---|----|-----------|--------|
-| **unit** | [TemperatureUnitType](#temperatureunittype)|  | :white_check_mark: |
-| **value** | number|  | :white_check_mark: |
+|Name|Required|Type|Description|
+|--|--|--|--|
+| **unit** | ✅ | [TemperatureUnitType](#temperatureunittype)|  |
+| **value** | ✅ | number|  |
 
 ## PressureType 
 
 *no description yet*
 
-`PressureType` type: `undefined`
+**PressureType** is an object with these properties:
 
-### Properties
-
-|   |Type|Description|Required|
-|---|----|-----------|--------|
-| **unit** | [PressureUnitType](#pressureunittype)|  | :white_check_mark: |
-| **value** | number|  | :white_check_mark: |
+|Name|Required|Type|Description|
+|--|--|--|--|
+| **unit** | ✅ | [PressureUnitType](#pressureunittype)|  |
+| **value** | ✅ | number|  |
 
 ## AcidityType 
 
 *no description yet*
 
-`AcidityType` type: `undefined`
+**AcidityType** is an object with these properties:
 
-### Properties
-
-|   |Type|Description|Required|
-|---|----|-----------|--------|
-| **unit** | [AcidityUnitType](#acidityunittype)|  | :white_check_mark: |
-| **value** | number|  | :white_check_mark: |
+|Name|Required|Type|Description|
+|--|--|--|--|
+| **unit** | ✅ | [AcidityUnitType](#acidityunittype)|  |
+| **value** | ✅ | number|  |
 
 ## TimeType 
 
 *no description yet*
 
-`TimeType` type: `undefined`
+**TimeType** is an object with these properties:
 
-### Properties
-
-|   |Type|Description|Required|
-|---|----|-----------|--------|
-| **unit** | [TimeUnitType](#timeunittype)|  | :white_check_mark: |
-| **value** | number|  | :white_check_mark: |
+|Name|Required|Type|Description|
+|--|--|--|--|
+| **unit** | ✅ | [TimeUnitType](#timeunittype)|  |
+| **value** | ✅ | integer|  |
 
 ## ColorType 
 
-*no description yet*
+ColorType supports both grain color properties, such as Lovibond, and wort color properties such as SRM and EBC.
 
-`ColorType` type: `undefined`
+**ColorType** is an object with these properties:
 
-### Properties
+|Name|Required|Type|Description|
+|--|--|--|--|
+| **unit** | ✅ | [ColorUnitType](#colorunittype)|  |
+| **value** | ✅ | number|  |
 
-|   |Type|Description|Required|
-|---|----|-----------|--------|
-| **unit** | [ColorUnitType](#colorunittype)|  | :white_check_mark: |
-| **value** | number|  | :white_check_mark: |
-
-## DensityType 
+## CarbonationType 
 
 *no description yet*
 
-`DensityType` type: `undefined`
+**CarbonationType** is an object with these properties:
 
-### Properties
+|Name|Required|Type|Description|
+|--|--|--|--|
+| **unit** | ✅ | [CarbonationUnitType](#carbonationunittype)|  |
+| **value** | ✅ | number|  |
 
-|   |Type|Description|Required|
-|---|----|-----------|--------|
-| **unit** | [DensityUnitType](#densityunittype)|  | :white_check_mark: |
-| **value** | number|  | :white_check_mark: |
+## BitternessType 
+
+*no description yet*
+
+**BitternessType** is an object with these properties:
+
+|Name|Required|Type|Description|
+|--|--|--|--|
+| **unit** | ✅ | [BitternessUnitType](#bitternessunittype)|  |
+| **value** | ✅ | number|  |
+
+## GravityType 
+
+Gravity refers to the both the measurements of percent of sugar content, ie plato and brix, as well as relative density ie specific gravity.
+
+**GravityType** is an object with these properties:
+
+|Name|Required|Type|Description|
+|--|--|--|--|
+| **unit** | ✅ | [GravityUnitType](#gravityunittype)|  |
+| **value** | ✅ | number|  |
 
 ## SpecificHeatType 
 
-*no description yet*
+Specific heat is the measurement of the amount of heat required to raise a given mass one degree..
 
-`SpecificHeatType` type: `undefined`
+**SpecificHeatType** is an object with these properties:
 
-### Properties
+|Name|Required|Type|Description|
+|--|--|--|--|
+| **unit** | ✅ | [SpecificHeatUnitType](#specificheatunittype)|  |
+| **value** | ✅ | number|  |
 
-|   |Type|Description|Required|
-|---|----|-----------|--------|
-| **unit** | [SpecificHeatUnitType](#specificheatunittype)|  | :white_check_mark: |
-| **value** | number|  | :white_check_mark: |
+## ConcentrationType 
+
+Examples for concentration include ppm, ppb, and mg/l. 
+
+**ConcentrationType** is an object with these properties:
+
+|Name|Required|Type|Description|
+|--|--|--|--|
+| **unit** | ✅ | [ConcentrationUnitType](#concentrationunittype)|  |
+| **value** | ✅ | number|  |
 
 ## SpecificVolumeType 
 
-*no description yet*
+Specific volume is the inverse of density, with units of volume over mass, ie qt/lb or L/kg. Commonly used for mash thickness.
 
-`SpecificVolumeType` type: `undefined`
+**SpecificVolumeType** is an object with these properties:
 
-### Properties
-
-|   |Type|Description|Required|
-|---|----|-----------|--------|
-| **unit** | [SpecificVolumeUnitType](#specificvolumeunittype)|  | :white_check_mark: |
-| **value** | number|  | :white_check_mark: |
+|Name|Required|Type|Description|
+|--|--|--|--|
+| **unit** | ✅ | [SpecificVolumeUnitType](#specificvolumeunittype)|  |
+| **value** | ✅ | number|  |
 
 ## UnitType 
 
+UnitType is used where unitless amounts are required, such as 1 apple, or 1 yeast packet.
+
+**UnitType** is an object with these properties:
+
+|Name|Required|Type|Description|
+|--|--|--|--|
+| **unit** | ✅ | [UnitUnitType](#unitunittype)|  |
+| **value** | ✅ | number|  |
+
+## ViscosityType 
+
+Viscosity of fluids
+
+**ViscosityType** is an object with these properties:
+
+|Name|Required|Type|Description|
+|--|--|--|--|
+| **unit** | ✅ | [ViscosityUnitType](#viscosityunittype)|  |
+| **value** | ✅ | number|  |
+
+## CarbonationRangeType 
+
 *no description yet*
 
-`UnitType` type: `undefined`
+**CarbonationRangeType** is an object with these properties:
 
-### Properties
+|Name|Required|Type|Description|
+|--|--|--|--|
+| **minimum** | ✅ | [CarbonationType](#carbonationtype)|  |
+| **maximum** | ✅ | [CarbonationType](#carbonationtype)|  |
 
-|   |Type|Description|Required|
-|---|----|-----------|--------|
-| **unit** | [UnitUnitType](#unitunittype)|  | :white_check_mark: |
-| **value** | number|  | :white_check_mark: |
-
-## QuantitativeRangeType 
+## BitternessRangeType 
 
 *no description yet*
 
-`QuantitativeRangeType` type: `object`
+**BitternessRangeType** is an object with these properties:
 
-### Properties
-
-|   |Type|Description|Required|
-|---|----|-----------|--------|
-| **minimum** | number|  | :white_check_mark: |
-| **maximum** | number|  | :white_check_mark: |
+|Name|Required|Type|Description|
+|--|--|--|--|
+| **minimum** | ✅ | [BitternessType](#bitternesstype)|  |
+| **maximum** | ✅ | [BitternessType](#bitternesstype)|  |
 
 ## TemperatureRangeType 
 
 *no description yet*
 
-`TemperatureRangeType` type: `object`
+**TemperatureRangeType** is an object with these properties:
 
-### Properties
-
-|   |Type|Description|Required|
-|---|----|-----------|--------|
-| **minimum** | [TemperatureType](#temperaturetype)|  | :white_check_mark: |
-| **maximum** | [TemperatureType](#temperaturetype)|  | :white_check_mark: |
+|Name|Required|Type|Description|
+|--|--|--|--|
+| **minimum** | ✅ | [TemperatureType](#temperaturetype)|  |
+| **maximum** | ✅ | [TemperatureType](#temperaturetype)|  |
 
 ## ColorRangeType 
 
 *no description yet*
 
-`ColorRangeType` type: `object`
+**ColorRangeType** is an object with these properties:
 
-### Properties
+|Name|Required|Type|Description|
+|--|--|--|--|
+| **minimum** | ✅ | [ColorType](#colortype)|  |
+| **maximum** | ✅ | [ColorType](#colortype)|  |
 
-|   |Type|Description|Required|
-|---|----|-----------|--------|
-| **minimum** | [ColorType](#colortype)|  | :white_check_mark: |
-| **maximum** | [ColorType](#colortype)|  | :white_check_mark: |
-
-## DensityRangeType 
+## GravityRangeType 
 
 *no description yet*
 
-`DensityRangeType` type: `object`
+**GravityRangeType** is an object with these properties:
 
-### Properties
-
-|   |Type|Description|Required|
-|---|----|-----------|--------|
-| **minimum** | [DensityType](#densitytype)|  | :white_check_mark: |
-| **maximum** | [DensityType](#densitytype)|  | :white_check_mark: |
+|Name|Required|Type|Description|
+|--|--|--|--|
+| **minimum** | ✅ | [GravityType](#gravitytype)|  |
+| **maximum** | ✅ | [GravityType](#gravitytype)|  |
 
 ## PercentRangeType 
 
 *no description yet*
 
-`PercentRangeType` type: `object`
+**PercentRangeType** is an object with these properties:
 
-### Properties
-
-|   |Type|Description|Required|
-|---|----|-----------|--------|
-| **minimum** | [PercentType](#percenttype)|  | :white_check_mark: |
-| **maximum** | [PercentType](#percenttype)|  | :white_check_mark: |
+|Name|Required|Type|Description|
+|--|--|--|--|
+| **minimum** | ✅ | [PercentType](#percenttype)|  |
+| **maximum** | ✅ | [PercentType](#percenttype)|  |
 
 ## VolumeUnitType 
 
 *no description yet*
 
-`VolumeUnitType` type: `string`
-
-
+`"ml"`<br/>`"l"`<br/>`"tsp"`<br/>`"tbsp"`<br/>`"floz"`<br/>`"cup"`<br/>`"pt"`<br/>`"qt"`<br/>`"gal"`<br/>`"bbl"`<br/>`"ifloz"`<br/>`"ipt"`<br/>`"iqt"`<br/>`"igal"`<br/>`"ibbl"`
 ## MassUnitType 
 
 *no description yet*
 
-`MassUnitType` type: `string`
+`"mg"`<br/>`"g"`<br/>`"kg"`<br/>`"lb"`<br/>`"oz"`
+## DiastaticPowerUnitType 
 
+*no description yet*
 
+`"Lintner"`<br/>`"WK"`
 ## TemperatureUnitType 
 
 *no description yet*
 
-`TemperatureUnitType` type: `string`
-
-
+`"C"`<br/>`"F"`
 ## AcidityUnitType 
 
 *no description yet*
 
-`AcidityUnitType` type: `string`
-
-
+`"pH"`
 ## PressureUnitType 
 
 *no description yet*
 
-`PressureUnitType` type: `string`
-
-
+`"kPa"`<br/>`"psi"`<br/>`"bar"`
 ## TimeUnitType 
 
 *no description yet*
 
-`TimeUnitType` type: `string`
-
-
+`"sec"`<br/>`"min"`<br/>`"hr"`<br/>`"day"`<br/>`"week"`
 ## ColorUnitType 
 
 *no description yet*
 
-`ColorUnitType` type: `string`
+`"EBC"`<br/>`"Lovi"`<br/>`"SRM"`
+## CarbonationUnitType 
 
+*no description yet*
 
+`"vols"`<br/>`"g/l"`
+## BitternessUnitType 
+
+*no description yet*
+
+`"IBUs"`
+## GravityUnitType 
+
+*no description yet*
+
+`"sg"`<br/>`"plato"`<br/>`"brix"`
 ## DensityUnitType 
 
 *no description yet*
 
-`DensityUnitType` type: `string`
+`"sg"`<br/>`"plato"`<br/>`"brix"`
+## ConcentrationUnitType 
 
+*no description yet*
 
+`"ppm"`<br/>`"ppb"`<br/>`"mg/l"`
 ## SpecificHeatUnitType 
 
 *no description yet*
 
-`SpecificHeatUnitType` type: `string`
-
-
+`"Cal/(g C)"`<br/>`"J/(kg K)"`<br/>`"BTU/(lb F)"`
 ## SpecificVolumeUnitType 
 
 *no description yet*
 
-`SpecificVolumeUnitType` type: `string`
-
-
+`"qt/lb"`<br/>`"gal/lb"`<br/>`"gal/oz"`<br/>`"l/g"`<br/>`"l/kg"`<br/>`"floz/oz"`<br/>`"m^3/kg"`<br/>`"ft^3/lb"`
 ## UnitUnitType 
 
 *no description yet*
 
-`UnitUnitType` type: `string`
-
-
+`"1"`<br/>`"unit"`<br/>`"each"`<br/>`"dimensionless"`<br/>`"pkg"`
 ## DateType 
 
 *no description yet*
 
-`DateType` type: `string`
-
-
+RegExp pattern: `\d{4}-\d{2}-\d{2}|\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}`
 ## PercentType 
 
 *no description yet*
 
-`PercentType` type: `number`
+**PercentType** is an object with these properties:
 
+|Name|Required|Type|Description|
+|--|--|--|--|
+| **unit** | ✅ | [PercentUnitType](#percentunittype)|  |
+| **value** | ✅ | number|  |
 
+## PercentUnitType 
+
+*no description yet*
+
+`"%"`
 ## QualitativeRangeType 
 
 *no description yet*
 
-`QualitativeRangeType` type: `string`
-
-
+`"very low"`<br/>`"low"`<br/>`"medium low"`<br/>`"medium"`<br/>`"medium high"`<br/>`"high"`<br/>`"very high"`
 ## VersionType 
 
 *no description yet*
 
-`VersionType` type: `number`
+number
+## ViscosityUnitType 
 
+*no description yet*
 
+`"cP"`<br/>`"mPa-s"`

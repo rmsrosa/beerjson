@@ -1,27 +1,20 @@
 {
-  "$schema": "http://json-schema.org/draft-04/schema#",
-  "id":
-    "https://raw.githubusercontent.com/beerjson/beerjson/master/json/mash.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://raw.githubusercontent.com/beerjson/beerjson/master/json/mash.json",
   "type": "object",
   "additionalProperties": false,
   "definitions": {
     "MashProcedureType": {
       "type": "object",
-      "description":
-        "MashProcedureType defines the procedure for performing unique mashing styles",
+      "description": "This defines the procedure for performing unique mashing processes.",
       "additionalProperties": false,
       "properties": {
         "name": {
           "type": "string"
         },
         "grain_temperature": {
+          "description": "Initial grain temperature prior to the start of the mash.",
           "$ref": "measureable_units.json#/definitions/TemperatureType"
-        },
-        "sparge_temperature": {
-          "$ref": "measureable_units.json#/definitions/TemperatureType"
-        },
-        "pH": {
-          "type": "number"
         },
         "notes": {
           "type": "string"
@@ -34,7 +27,11 @@
           }
         }
       },
-      "required": ["name", "grain_temperature", "mash_steps"]
+      "required": [
+        "name",
+        "grain_temperature",
+        "mash_steps"
+      ]
     }
   }
 }

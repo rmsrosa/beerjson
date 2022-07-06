@@ -2,73 +2,92 @@ The schema defines the following types:
 
 ## HopVarietyBase 
 
-HopVarietyBase provides unique properties to identify individual records of a hop variety
+HopVarietyBase provides unique properties to identify individual records of a hop variety.
 
-`HopVarietyBase` type: `object`
+**HopVarietyBase** is an object with these properties:
 
-### Properties
-
-|   |Type|Description|Required|
-|---|----|-----------|--------|
-| **name** | string|  | :white_check_mark: |
-| **origin** | string|  |  |
-| **form** |  'extract'  , 'leaf'  , 'leaf (wet)'  , 'pellet'  , 'powder'  , 'plug' |  |  |
-| **alpha_acid_units** | number|  | :white_check_mark: |
-| **beta_acid_units** | number|  |  |
+|Name|Required|Type|Description|
+|--|--|--|--|
+| **name** | ✅ | string|  |
+| **producer** |  | string|  |
+| **product_id** |  | string|  |
+| **origin** |  | string|  |
+| **year** |  | string|  |
+| **form** |  | `"extract"`<br/>`"leaf"`<br/>`"leaf (wet)"`<br/>`"pellet"`<br/>`"powder"`<br/>`"plug"`|  |
+| **alpha_acid** | ✅ | [PercentType](measureable_units.json.md#percenttype)|  |
+| **beta_acid** |  | [PercentType](measureable_units.json.md#percenttype)|  |
 
 ## VarietyInformation 
 
-VarietyInformation collects the attributes of a hop variety to store as record information
+VarietyInformation collects the attributes of a hop variety to store as record information.
 
-`VarietyInformation` type: `object`
+**VarietyInformation** is an object with all properties from [HopVarietyBase](#hopvarietybase) and these additional properties:
 
-Parent: [HopVarietyBase](#hopvarietybase)
-
-### Properties
-
-|   |Type|Description|Required|
-|---|----|-----------|--------|
-| **type** |  'aroma'  , 'bittering'  , 'flavor'  , 'aroma/bittering'  , 'bittering/flavor'  , 'aroma/flavor'  , 'aroma/bittering/flavor' |  |  |
-| **notes** | string|  |  |
-| **percent_lost** | [PercentType](measureable_units.json.md#percenttype)|  |  |
-| **substitutes** | string|  |  |
-| **humulene** | number|  |  |
-| **caryophyllene** | number|  |  |
-| **cohumulone** | number|  |  |
-| **myrcene** | number|  |  |
-| **farnesene** | number|  |  |
-| **inventory** | object|  |  |
+|Name|Required|Type|Description|
+|--|--|--|--|
+| **type** |  | `"aroma"`<br/>`"bittering"`<br/>`"flavor"`<br/>`"aroma/bittering"`<br/>`"bittering/flavor"`<br/>`"aroma/flavor"`<br/>`"aroma/bittering/flavor"`|  |
+| **notes** |  | string|  |
+| **percent_lost** |  | [PercentType](measureable_units.json.md#percenttype)|  Defined as the percentage of hop alpha lost in 6 months of storage. |
+| **substitutes** |  | string|  |
+| **oil_content** |  | [OilContentType](#oilcontenttype)| Oil Content information object. |
+| **inventory** |  | [HopInventoryType](#hopinventorytype)|  |
 
 ## HopAdditionType 
 
-HopAdditionType collects the attributes of each hop ingredient for use in a recipe hop bil
+HopAdditionType collects the attributes of each hop ingredient for use in a recipe hop bil.
 
-`HopAdditionType` type: `object`
+**HopAdditionType** is an object with all properties from [HopVarietyBase](#hopvarietybase) and these additional properties:
 
-Parent: [HopVarietyBase](#hopvarietybase)
-
-### Properties
-
-|   |Type|Description|Required|
-|---|----|-----------|--------|
-| **use** |  'mash'  , 'first wort'  , 'boil'  , 'continuous boil addition'  , 'whirlpool'  , 'hop stand'  , 'dry hop'  , 'hopback' |  |  |
+|Name|Required|Type|Description|
+|--|--|--|--|
+| **timing** | ✅ | [TimingType](timing.json.md#timingtype)| The timing object fully describes the timing of an addition with options for basis on time, gravity, or pH at any process step. |
+| **amount** | ✅ |  [VolumeType](measureable_units.json.md#volumetype) or  [MassType](measureable_units.json.md#masstype)|  |
 
 ## IBUEstimateType 
 
-*no description yet*
+Used to differentiate which IBU formula is being used in a recipe. If formula is modified in any way, eg to support whirlpool/flameout additions etc etc, please use `Other` for transparency.
 
-`IBUEstimateType` type: `undefined`
+**IBUEstimateType** is an object with these properties:
 
-### Properties
-
-|   |Type|Description|Required|
-|---|----|-----------|--------|
-| **method** | [IBUMethodType](#ibumethodtype)|  |  |
+|Name|Required|Type|Description|
+|--|--|--|--|
+| **method** |  | [IBUMethodType](#ibumethodtype)|  |
 
 ## IBUMethodType 
 
 *no description yet*
 
-`IBUMethodType` type: `string`
+`"Rager"`<br/>`"Tinseth"`<br/>`"Garetz"`<br/>`"Other"`
+## OilContentType 
 
+oil_content collects all information of a hop variety pertaining to oil content, polyphenols, and thiols. Each individual compound is expressed as a percent of the total oil measurement.
+
+**OilContentType** is an object with these properties:
+
+|Name|Required|Type|Description|
+|--|--|--|--|
+| **total_oil_ml_per_100g** |  | number| The total amount of oil, including hydrocarbons, esters, and terpene alcohols in units of ml of oil per 100g of hop mass. |
+| **humulene** |  | [PercentType](measureable_units.json.md#percenttype)|  |
+| **caryophyllene** |  | [PercentType](measureable_units.json.md#percenttype)|  |
+| **cohumulone** |  | [PercentType](measureable_units.json.md#percenttype)|  |
+| **myrcene** |  | [PercentType](measureable_units.json.md#percenttype)|  |
+| **farnesene** |  | [PercentType](measureable_units.json.md#percenttype)|  |
+| **geraniol** |  | [PercentType](measureable_units.json.md#percenttype)|  |
+| **b_pinene** |  | [PercentType](measureable_units.json.md#percenttype)|  |
+| **linalool** |  | [PercentType](measureable_units.json.md#percenttype)|  |
+| **limonene** |  | [PercentType](measureable_units.json.md#percenttype)|  |
+| **nerol** |  | [PercentType](measureable_units.json.md#percenttype)|  |
+| **pinene** |  | [PercentType](measureable_units.json.md#percenttype)|  |
+| **polyphenols** |  | [PercentType](measureable_units.json.md#percenttype)|  |
+| **xanthohumol** |  | [PercentType](measureable_units.json.md#percenttype)|  |
+
+## HopInventoryType 
+
+*no description yet*
+
+**HopInventoryType** is an object with these properties:
+
+|Name|Required|Type|Description|
+|--|--|--|--|
+| **amount** |  |  [VolumeType](measureable_units.json.md#volumetype) or  [MassType](measureable_units.json.md#masstype)|  |
 

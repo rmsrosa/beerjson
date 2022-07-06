@@ -4,59 +4,49 @@ The schema defines the following types:
 
 The descriptive base type for both style guideline records, and recipe style provisions. Provides unique properties to identify individual styles
 
-`StyleBase` type: `object`
+**StyleBase** is an object with these properties:
 
-### Properties
-
-|   |Type|Description|Required|
-|---|----|-----------|--------|
-| **name** | string|  | :white_check_mark: |
-| **category** | string|  | :white_check_mark: |
-| **category_number** | integer|  |  |
-| **style_letter** | string|  |  |
-| **style_guide** | string|  | :white_check_mark: |
-| **type** | [StyleCategories](#stylecategories)|  | :white_check_mark: |
+|Name|Required|Type|Description|
+|--|--|--|--|
+| **name** | ✅ | string|  |
+| **category** | ✅ | string|  |
+| **category_number** |  | integer|  |
+| **style_letter** |  | RegExp pattern: `[A-Z ]`|  |
+| **style_guide** | ✅ | string|  |
+| **type** | ✅ | [StyleCategories](#stylecategories)|  |
 
 ## StyleType 
 
 StyleType provide information for Style categorization
 
-`StyleType` type: `object`
+**StyleType** is an object with all properties from [StyleBase](#stylebase) and these additional properties:
 
-Parent: [StyleBase](#stylebase)
-
-### Properties
-
-|   |Type|Description|Required|
-|---|----|-----------|--------|
-| **original_gravity** | [DensityRangeType](measureable_units.json.md#densityrangetype)|  |  |
-| **final_gravity** | [DensityRangeType](measureable_units.json.md#densityrangetype)|  |  |
-| **international_bitterness_units** | [QuantitativeRangeType](measureable_units.json.md#quantitativerangetype)|  |  |
-| **color** | [ColorRangeType](measureable_units.json.md#colorrangetype)|  |  |
-| **carbonation** | [QuantitativeRangeType](measureable_units.json.md#quantitativerangetype)|  |  |
-| **alcohol_by_volume** | [PercentRangeType](measureable_units.json.md#percentrangetype)|  |  |
-| **notes** | string|  |  |
-| **aroma** | string|  |  |
-| **appearance** | string|  |  |
-| **flavor** | string|  |  |
-| **mouthfeel** | string|  |  |
-| **overall_impression** | string|  |  |
-| **ingredients** | string|  |  |
-| **examples** | string|  |  |
+|Name|Required|Type|Description|
+|--|--|--|--|
+| **original_gravity** |  | [GravityRangeType](measureable_units.json.md#gravityrangetype)|  |
+| **final_gravity** |  | [GravityRangeType](measureable_units.json.md#gravityrangetype)|  |
+| **international_bitterness_units** |  | [BitternessRangeType](measureable_units.json.md#bitternessrangetype)|  |
+| **color** |  | [ColorRangeType](measureable_units.json.md#colorrangetype)|  |
+| **carbonation** |  | [CarbonationRangeType](measureable_units.json.md#carbonationrangetype)|  |
+| **alcohol_by_volume** |  | [PercentRangeType](measureable_units.json.md#percentrangetype)|  |
+| **notes** |  | string|  |
+| **aroma** |  | string|  |
+| **appearance** |  | string|  |
+| **flavor** |  | string|  |
+| **mouthfeel** |  | string|  |
+| **overall_impression** |  | string|  |
+| **ingredients** |  | string|  |
+| **examples** |  | string|  |
 
 ## RecipeStyleType 
 
 RecipeStyleType defines style information stored in a recipe record
 
-`RecipeStyleType` type: `undefined`
-
-Parent: [StyleBase](#stylebase)
+**RecipeStyleType** is an object with all properties from [StyleBase](#stylebase)
 
 
 ## StyleCategories 
 
 *no description yet*
 
-`StyleCategories` type: `string`
-
-
+`"beer"`<br/>`"cider"`<br/>`"kombucha"`<br/>`"mead"`<br/>`"other"`<br/>`"soda"`<br/>`"wine"`
