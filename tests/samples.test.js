@@ -1,25 +1,8 @@
-const importFromBeerXml = require('../js/beerxml-to-beerjson')
-
 const JsonLint = require('json-dup-key-validator')
-const Ajv = require('ajv')
-const ajv = new Ajv()
-ajv.addMetaSchema(require('ajv/lib/refs/json-schema-draft-04'))
-ajv.addSchema(require('../json/fermentation'))
-ajv.addSchema(require('../json/fermentation_step'))
-ajv.addSchema(require('../json/fermentable'))
-ajv.addSchema(require('../json/hop'))
-ajv.addSchema(require('../json/mash_step'))
-ajv.addSchema(require('../json/mash'))
-ajv.addSchema(require('../json/measureable_units'))
-ajv.addSchema(require('../json/misc'))
-ajv.addSchema(require('../json/recipe'))
-ajv.addSchema(require('../json/style'))
-ajv.addSchema(require('../json/water'))
-ajv.addSchema(require('../json/culture'))
-ajv.addSchema(require('../json/equipment'))
-
-const validate = ajv.compile(require('../json/beer'))
+const prettier = require('prettier')
 const fs = require('fs')
+const importFromBeerXml = require('../js/beerxml-to-beerjson')
+const validate = require('./../js/validation')
 
 expect.extend({
   toBeValidBeerJson(received) {
@@ -33,54 +16,33 @@ expect.extend({
 
 const testJson = path => {
   test('validate JSON ' + path, () => {
-    const rawJSON = fs.readFileSync(__dirname + '/' + path + '.json', 'utf8')
+    const rawJSON = fs.readFileSync(path, 'utf8')
 
     expect(JsonLint.parse(rawJSON)).toBeValidBeerJson()
   })
 }
 
-const testXMLtoJSON = path => {
-  test('XML -> JSON ' + path, () => {
-    const xmlString = fs.readFileSync(__dirname + '/' + path + '.xml', 'utf8')
-    const recipe = importFromBeerXml(xmlString)
-
-    expect(JsonLint.parse(recipe)).toBeValidBeerJson()
+const convertFromXML = (dataDir, convertedDir) => {
+  fs.readdirSync(dataDir).forEach(file => {
+    const xmlString = fs.readFileSync(dataDir + file, 'utf8')
+    const rawRecipe = importFromBeerXml(xmlString)
+    const recipe = prettier.format(rawRecipe, { parser: 'json-stringify' })
+    fs.writeFileSync(convertedDir + file.replace('.xml', '.json'), recipe)
   })
 }
 
-testJson('generic/beer')
-testJson('generic/cultures')
-testJson('generic/equipment')
-testJson('generic/fermentable')
-testJson('generic/hop_varieties')
-testJson('generic/miscellaneous_ingredients')
-testJson('generic/procedure')
-testJson('generic/fermentation')
-testJson('generic/water')
-testJson('generic/recipes')
-testJson('generic/styles')
+const testsDir = __dirname
 
-testJson('real/MedievalAle')
-testJson('real/FermentableRecord')
-testJson('real/HoppedExtract')
-testJson('real/CrystalMaltSpecialtyGrain')
-testJson('real/IrishMoss')
-testJson('real/CorianderSpice')
-testJson('real/HopWithRequiredFieldsOnly')
-testJson('real/HopRecordWithAllFields')
-testJson('real/YeastWithRequiredFieldsOnly')
-testJson('real/YeastWithMorePopularFields')
-testJson('real/SampleWaterProfile')
-testJson('real/StyleBohemianPilsner')
-testJson('real/StyleDryIrishStoutWithAllFields')
-testJson('real/MashSingleStepInfusion')
-testJson('real/MashTwoStepTemperature')
+const runTests = () => {
+  fs.readdirSync(testsDir).forEach(dir => {
+    if (dir !== 'xml' && dir !== 'samples.test.js' && !dir.startsWith('.')) {
+      fs.readdirSync(testsDir + '/' + dir).forEach(file => {
+        testJson(testsDir + '/' + dir + '/' + file)
+      })
+    }
+  })
+}
 
-testXMLtoJSON('data/GenericOneHF')
-testXMLtoJSON('data/Kolsh')
-testXMLtoJSON('data/Londonpride')
-testXMLtoJSON('data/punk-ipa-2010-current')
-testXMLtoJSON('data/RRSummerBitter')
+convertFromXML(testsDir + '/xml/', testsDir + '/converted/')
 
-testJson('styles/bjcp_styleguide-2015')
-testJson('styles/ba_styleguide-2017')
+runTests()

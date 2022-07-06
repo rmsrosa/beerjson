@@ -1,32 +1,50 @@
 {
-  "name": "beerjson",
-  "version": "1.0.0",
+  "name": "@beerjson/beerjson",
+  "version": "1.0.2",
   "description": "BeerJSON format",
   "main": "index.js",
+  "types": "types/ts/beerjson.d.ts",
   "devDependencies": {
-    "ajv": "^6.12.3",
-    "jest": "^22.4.3",
+    "ajv": "8.6.3",
+    "husky": "7.0.2",
+    "jest": "27.0.3",
     "json-dup-key-validator": "^1.0.2",
-    "lodash": "^4.17.21",
-    "pixl-xml": "^1.0.10",
-    "prettier": "1.8.2",
-    "ramda": "^0.25.0"
+    "lint-staged": "11.2.3",
+    "lodash": "4.17.21",
+    "pixl-xml": "1.0.13",
+    "prettier": "1.14.2"
   },
   "scripts": {
     "test": "jest",
-    "gen-docs": "node js/gen-docs.js"
+    "gen-docs": "node js/gen-docs.js ; prettier --write ./types/ts/beerjson.d.ts ; prettier --write ./types/flow-typed/beerjson.js",
+    "precommit": "lint-staged"
+  },
+  "jest": {
+    "verbose": true,
+    "testURL": "http://localhost/",
+    "watchPathIgnorePatterns": [
+      "converted"
+    ]
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/beerjson/beerjson.git"
   },
   "author": "",
-  "license": "ISC",
+  "license": "MIT",
   "bugs": {
     "url": "https://github.com/beerjson/beerjson/issues"
   },
   "homepage": "https://github.com/beerjson/beerjson#readme",
-  "dependencies": {
-    "npm": "^5.8.0"
-  }
+  "lint-staged": {
+    "*.{js,json,css,md,ts}": [
+      "prettier --write",
+      "git add"
+    ]
+  },
+  "dependencies": {},
+  "keywords": [
+    "beerjson",
+    "json-schema"
+  ]
 }

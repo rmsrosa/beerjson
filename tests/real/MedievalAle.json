@@ -10,19 +10,23 @@
           "unit": "gal",
           "value": 5.5
         },
-        "boil_size": {
-          "unit": "gal",
-          "value": 5.5
-        },
-        "boil_time": {
-          "unit": "min",
-          "value": 90.0
-        },
         "efficiency": {
-          "conversion": 92.0,
-          "lauter": 80.5,
-          "mash": 74.0,
-          "brewhouse": 74.1
+          "conversion": {
+            "unit": "%",
+            "value": 92
+          },
+          "lauter": {
+            "unit": "%",
+            "value": 80.5
+          },
+          "mash": {
+            "unit": "%",
+            "value": 74
+          },
+          "brewhouse": {
+            "unit": "%",
+            "value": 74.1
+          }
         },
         "style": {
           "name": "Specialty",
@@ -32,28 +36,32 @@
           "style_guide": "BJCP 1999",
           "type": "beer"
         },
-
         "ingredients": {
-          "fermentable_bill": [
+          "fermentable_additions": [
             {
               "name": "Buckwheat Honey",
-              "type": "adjunct",
+              "type": "honey",
               "color": {
-                "unit": "L",
-                "value": 0.0
+                "unit": "Lovi",
+                "value": 0
               },
               "origin": "America",
               "amount": {
                 "unit": "lb",
                 "value": 2.148
               },
-              "yield": 85
+              "yield": {
+                "potential": {
+                  "unit": "sg",
+                  "value": 1037
+                }
+              }
             },
             {
               "name": "Flaked Barley",
-              "type": "adjunct",
+              "type": "grain",
               "color": {
-                "unit": "L",
+                "unit": "Lovi",
                 "value": 2.2
               },
               "origin": "America",
@@ -61,27 +69,37 @@
                 "unit": "lb",
                 "value": 0.5
               },
-              "yield": 85
+              "yield": {
+                "potential": {
+                  "unit": "sg",
+                  "value": 1033
+                }
+              }
             },
             {
               "name": "Roasted Barley",
               "type": "grain",
               "color": {
-                "unit": "L",
-                "value": 450.0
+                "unit": "Lovi",
+                "value": 450
               },
               "origin": "America",
               "amount": {
                 "unit": "lb",
                 "value": 0.25
               },
-              "yield": 85
+              "yield": {
+                "potential": {
+                  "unit": "sg",
+                  "value": 1037
+                }
+              }
             },
             {
               "name": "Unmalted Wheat",
               "type": "grain",
               "color": {
-                "unit": "L",
+                "unit": "Lovi",
                 "value": 2.7
               },
               "origin": "America",
@@ -89,101 +107,129 @@
                 "unit": "lb",
                 "value": 1.5
               },
-              "yield": 85
+              "yield": {
+                "potential": {
+                  "unit": "sg",
+                  "value": 1037
+                }
+              }
             },
             {
               "name": "Pale Malt(2-row)",
               "type": "grain",
               "color": {
-                "unit": "L",
+                "unit": "Lovi",
                 "value": 1.8
               },
               "origin": "America",
               "amount": {
                 "unit": "lb",
-                "value": 8.0
+                "value": 8
               },
-              "yield": 85
+              "yield": {
+                "potential": {
+                  "unit": "sg",
+                  "value": 1037
+                }
+              }
             },
             {
               "name": "Crystal Malt",
               "type": "grain",
               "color": {
-                "unit": "L",
-                "value": 60.0
+                "unit": "Lovi",
+                "value": 60
               },
               "origin": "America",
               "amount": {
                 "unit": "lb",
-                "value": 1.0
+                "value": 1
               },
-              "yield": 85
+              "yield": {
+                "potential": {
+                  "unit": "sg",
+                  "value": 1037
+                }
+              }
             }
           ],
           "miscellaneous_additions": [
             {
               "name": "Bitter Orange Peel",
               "type": "spice",
-              "use": "boil",
               "amount": {
                 "unit": "oz",
                 "value": 0.63
               },
-              "time": {
-                "unit": "min",
-                "value": 60
+              "timing": {
+                "time": {
+                  "unit": "min",
+                  "value": 60
+                },
+                "use": "add_to_boil"
               }
             },
             {
               "name": "Licorice Stick",
               "type": "spice",
-              "use": "boil",
               "amount": {
                 "unit": "oz",
                 "value": 0.75
               },
-              "time": {
-                "unit": "min",
-                "value": 60
+              "timing": {
+                "time": {
+                  "unit": "min",
+                  "value": 60
+                },
+                "use": "add_to_boil"
               }
             },
             {
               "name": "Mugwort",
               "type": "herb",
-              "use": "boil",
               "amount": {
                 "unit": "oz",
-                "value": 1.0
+                "value": 1
               },
-              "time": {
-                "unit": "min",
-                "value": 60.0
+              "timing": {
+                "time": {
+                  "unit": "min",
+                  "value": 60
+                },
+                "use": "add_to_boil"
               }
             },
             {
               "name": "Juniper Berries",
-              "type": "fruit",
-              "use": "fermentation",
+              "type": "spice",
               "amount": {
                 "unit": "oz",
-                "value": 1.0
+                "value": 1
               },
-              "time": {
-                "unit": "day",
-                "value": 0.0
+              "timing": {
+                "time": {
+                  "unit": "day",
+                  "value": 15
+                },
+                "duration": {
+                  "unit": "day",
+                  "value": 14
+                },
+                "use": "add_to_fermentation"
               }
             },
             {
               "name": "Lemon Balm",
               "type": "herb",
-              "use": "boil",
               "amount": {
                 "unit": "oz",
-                "value": 3.0
+                "value": 3
               },
-              "time": {
-                "unit": "min",
-                "value": 0.0
+              "timing": {
+                "time": {
+                  "unit": "min",
+                  "value": 0
+                }
               }
             }
           ],
@@ -192,11 +238,11 @@
               "name": "English Ale",
               "type": "ale",
               "form": "liquid",
-              "laboratory": "Ithaca Beer C",
+              "producer": "Ithaca Beer C",
               "product_id": "",
               "amount": {
                 "unit": "ml",
-                "value": 0.0
+                "value": 0
               }
             }
           ]
@@ -205,41 +251,56 @@
           "name": "Simple Mash Type - Single Step",
           "grain_temperature": {
             "unit": "F",
-            "value": 80.0
+            "value": 80
           },
           "notes": "",
           "mash_steps": [
             {
               "name": "Saccharification Rest",
               "type": "infusion",
-              "infuse_amount": {
+              "amount": {
                 "unit": "qt",
                 "value": 22.5
               },
               "step_temperature": {
                 "unit": "F",
-                "value": 158.0
+                "value": 158
               },
               "step_time": {
                 "unit": "min",
-                "value": 70.0
+                "value": 70
               },
               "ramp_time": {
                 "unit": "min",
-                "value": 5.0
+                "value": 5
               },
               "end_temperature": {
                 "unit": "F",
-                "value": 158.0
+                "value": 158
               },
               "description": "Add 22.50 qt of water at 165.0 F",
-              "water_grain_ratio": 2.09,
+              "water_grain_ratio": {
+                "unit": "qt/lb",
+                "value": 2.09
+              },
               "infuse_temperature": {
                 "unit": "F",
-                "value": 165.0
+                "value": 165
               }
             }
           ]
+        },
+        "boil": {
+          "name": "60 minute boil",
+          "description": "A standard 60 min boil",
+          "pre_boil_size": {
+            "unit": "gal",
+            "value": 5.5
+          },
+          "boil_time": {
+            "unit": "min",
+            "value": 90
+          }
         },
         "notes": "",
         "original_gravity": {
@@ -247,8 +308,7 @@
           "value": 1.059
         },
         "ibu_estimate": {
-          "method": "Other",
-          "value": 0
+          "method": "Other"
         }
       }
     ]

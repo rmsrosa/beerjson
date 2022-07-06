@@ -2,17 +2,14 @@ The schema defines the following types:
 
 ## FermentationProcedureType 
 
-FermentationProcedureType defines the procedure for performing fermenting
+FermentationProcedureType defines the procedure for performing fermentation.
 
-`FermentationProcedureType` type: `object`
+**FermentationProcedureType** is an object with these properties:
 
-### Properties
-
-|   |Type|Description|Required|
-|---|----|-----------|--------|
-| **name** | string|  | :white_check_mark: |
-| **type** | string|  |  |
-| **description** | string|  |  |
-| **notes** | string|  |  |
-| **fermentation_steps** | array|  | :white_check_mark: |
+|Name|Required|Type|Description|
+|--|--|--|--|
+| **name** | ✅ | string|  |
+| **description** |  | string|  |
+| **notes** |  | string|  |
+| **fermentation_steps** | ✅ | array of [FermentationStepType](fermentation_step.json.md#fermentationsteptype)|  |
 
